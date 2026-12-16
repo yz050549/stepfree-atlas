@@ -1,0 +1,1 @@
+{"name":"stepfree-atlas","version":"1.0.0","private":true,"type":"module","description":"Community-verified accessibility audits with transparent scoring","scripts":{"start":"node server.mjs","test":"node --test","build":"node -e \"console.log('static site: public/ is the build output')\""}}

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StepFree Atlas — community-verified accessibility</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="wrap"><p class="tag">#social-good · AWS Amplify Your Ideas</p><h1>♿ StepFree Atlas</h1>
+<p class="sub">Can I actually get in? Community audits with a transparent score — freshness and disputes count, not just a wheelchair icon. Sample neighbourhood data; add your own audit below.</p>
+<div id="stats" class="stats" aria-live="polite"></div></div></header>
+<main class="wrap">
+<section class="panel"><h2>Find a place you can use</h2>
+<div class="row"><input id="q" type="search" placeholder="Search name, area, type…" aria-label="Search">
+<select id="type" aria-label="Type"><option>All</option></select></div>
+<div id="must" class="chips" role="group" aria-label="Must-have features"></div>
+<div id="list" class="grid"></div><p id="empty" class="muted" hidden>No places match. Remove a must-have filter or add an audit.</p></section>
+
+<section class="panel"><h2>Trip readiness <span class="muted">(weakest stop decides)</span></h2>
+<p class="muted">Tap “Add to trip” on up to 4 places. A trip is only as accessible as its hardest stop.</p>
+<div id="trip"></div><div id="tripResult" aria-live="polite"></div>
+<button id="clearTrip">Clear trip</button> <button id="printTrip">Print checklist</button></section>
+
+<section class="panel"><h2>Needs recheck queue</h2><p class="muted">Audits older than 90 days, or with as many disputes as confirmations, lose trust automatically.</p><div id="recheck"></div></section>
+
+<section class="panel"><h2>Add / update an audit</h2>
+<form id="auditForm"><div class="row"><input name="name" required placeholder="Venue name"><input name="area" required placeholder="Area">
+<select name="type"><option>Library</option><option>Cafe</option><option>Health</option><option>Market</option><option>Shop</option><option>Sport</option><option>Culture</option><option>Education</option><option>Transport</option></select></div>
+<div id="featChecks" class="chips"></div>
+<input name="note" placeholder="What should the next visitor know? (e.g. ramp at side door)" style="width:100%">
+<button type="submit" class="primary">Publish audit</button> <span id="formMsg" aria-live="polite"></span></form>
+<p class="muted">Your audits save in this browser (localStorage) for the demo; on Amplify they map 1:1 to the Postgres <code>venues/audits/votes</code> tables in <code>migrations/</code> behind row-level security.</p>
+<button id="exportBtn">Export JSON</button> <button id="resetBtn">Reset sample data</button></section>
+
+<section class="panel"><h2>How the score works</h2>
+<p>Feature points (step-free 30, accessible toilet 20, elevator 15, staff help 15, wide doors 10, quiet hours 10) are weighted 70%, then adjusted by audit freshness (15%) and community confidence — confirmations vs disputes with Laplace smoothing (15%). No black box: every card shows its three numbers.</p></section>
+</main><footer class="wrap muted">StepFree Atlas · built for AWS Amplify (Gen 3) free Basic plan · runs at $0/month within Basic allowances · sample data is fictional</footer>
+<script type="module" src="app.js"></script></body></html>

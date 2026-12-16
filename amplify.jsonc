@@ -1,0 +1,13 @@
+{
+  // AWS Amplify Gen 3 — deploy with: aws amplifygen3 deploy  (preview), then --env production
+  "name": "stepfree-atlas",
+  "env": { "production": {}, "preview": {} },
+  "deploy": {
+    "install": "npm ci --ignore-scripts || true",
+    "build": "npm run build",
+    "output_directory": "public"
+  }
+  // Backend (managed Postgres + sign-in + Data API): enable with
+  //   aws amplifygen3 local init --type fullstack
+  // then apply migrations/ — schema + RLS are already written.
+}
